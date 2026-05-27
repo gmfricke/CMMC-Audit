@@ -7,7 +7,7 @@ from .resolvers import allocation_label
 from .utils import log_event
 
 
-PATCH_MARKER = "_carc_audit_allocation_workflow_patch_installed"
+PATCH_MARKER = "_cmmc_audit_allocation_workflow_patch_installed"
 
 
 def _date_value(value):

@@ -75,17 +75,17 @@ def _cache_old_instance(instance, attr_name):
     setattr(instance, attr_name, old_instance)
 
 
-@receiver(pre_save, sender=UserProfile, dispatch_uid="carc_audit_user_profile_pre_save")
+@receiver(pre_save, sender=UserProfile, dispatch_uid="cmmc_audit_user_profile_pre_save")
 def cache_user_profile(sender, instance, **kwargs):
-    _cache_old_instance(instance, "_carc_audit_old")
+    _cache_old_instance(instance, "_cmmc_audit_old")
 
 
-@receiver(post_save, sender=UserProfile, dispatch_uid="carc_audit_user_profile_post_save")
+@receiver(post_save, sender=UserProfile, dispatch_uid="cmmc_audit_user_profile_post_save")
 def audit_user_profile_pi_status(sender, instance, created, **kwargs):
     if created:
         return
 
-    old_instance = getattr(instance, "_carc_audit_old", None)
+    old_instance = getattr(instance, "_cmmc_audit_old", None)
     if old_instance is None or old_instance.is_pi == instance.is_pi:
         return
 
@@ -107,17 +107,17 @@ def audit_user_profile_pi_status(sender, instance, created, **kwargs):
     )
 
 
-@receiver(pre_save, sender=User, dispatch_uid="carc_audit_user_pre_save")
+@receiver(pre_save, sender=User, dispatch_uid="cmmc_audit_user_pre_save")
 def cache_user(sender, instance, **kwargs):
-    _cache_old_instance(instance, "_carc_audit_old")
+    _cache_old_instance(instance, "_cmmc_audit_old")
 
 
-@receiver(post_save, sender=User, dispatch_uid="carc_audit_user_post_save")
+@receiver(post_save, sender=User, dispatch_uid="cmmc_audit_user_post_save")
 def audit_user_admin_privileges(sender, instance, created, **kwargs):
     if created:
         return
 
-    old_instance = getattr(instance, "_carc_audit_old", None)
+    old_instance = getattr(instance, "_cmmc_audit_old", None)
     if old_instance is None:
         return
 
@@ -147,7 +147,7 @@ def audit_user_admin_privileges(sender, instance, created, **kwargs):
     )
 
 
-@receiver(allocation_new, dispatch_uid="carc_audit_allocation_new")
+@receiver(allocation_new, dispatch_uid="cmmc_audit_allocation_new")
 def audit_allocation_requested(sender, allocation_pk, **kwargs):
     allocation = Allocation.objects.select_related("project", "status").get(pk=allocation_pk)
     log_event(
@@ -166,7 +166,7 @@ def audit_allocation_requested(sender, allocation_pk, **kwargs):
     )
 
 
-@receiver(allocation_activate, dispatch_uid="carc_audit_allocation_activate")
+@receiver(allocation_activate, dispatch_uid="cmmc_audit_allocation_activate")
 def audit_allocation_activated(sender, allocation_pk, **kwargs):
     allocation = Allocation.objects.select_related("status").get(pk=allocation_pk)
     log_event(
@@ -179,7 +179,7 @@ def audit_allocation_activated(sender, allocation_pk, **kwargs):
     )
 
 
-@receiver(allocation_disable, dispatch_uid="carc_audit_allocation_disable")
+@receiver(allocation_disable, dispatch_uid="cmmc_audit_allocation_disable")
 def audit_allocation_disabled(sender, allocation_pk, **kwargs):
     allocation = Allocation.objects.select_related("status").get(pk=allocation_pk)
     status_name = _choice_name(allocation.status)
@@ -196,7 +196,7 @@ def audit_allocation_disabled(sender, allocation_pk, **kwargs):
     )
 
 
-@receiver(allocation_change_created, dispatch_uid="carc_audit_allocation_change_created")
+@receiver(allocation_change_created, dispatch_uid="cmmc_audit_allocation_change_created")
 def audit_allocation_change_created(sender, allocation_pk, allocation_change_pk, **kwargs):
     allocation_change = AllocationChangeRequest.objects.select_related("allocation", "status").get(
         pk=allocation_change_pk
@@ -225,7 +225,7 @@ def audit_allocation_change_created(sender, allocation_pk, allocation_change_pk,
     )
 
 
-@receiver(allocation_change_approved, dispatch_uid="carc_audit_allocation_change_approved")
+@receiver(allocation_change_approved, dispatch_uid="cmmc_audit_allocation_change_approved")
 def audit_allocation_change_approved(sender, allocation_pk, allocation_change_pk, **kwargs):
     allocation_change = AllocationChangeRequest.objects.select_related("allocation", "status").get(
         pk=allocation_change_pk
@@ -269,7 +269,7 @@ def audit_allocation_change_approved(sender, allocation_pk, allocation_change_pk
     )
 
 
-@receiver(project_activate_user, dispatch_uid="carc_audit_project_activate_user")
+@receiver(project_activate_user, dispatch_uid="cmmc_audit_project_activate_user")
 def audit_project_user_added(sender, project_user_pk, **kwargs):
     project_user = ProjectUser.objects.select_related("project", "user", "role", "status").get(pk=project_user_pk)
     # Project.add_user() uses update_or_create(), but project_activate_user only
@@ -293,7 +293,7 @@ def audit_project_user_added(sender, project_user_pk, **kwargs):
     )
 
 
-@receiver(project_remove_user, dispatch_uid="carc_audit_project_remove_user")
+@receiver(project_remove_user, dispatch_uid="cmmc_audit_project_remove_user")
 def audit_project_user_removed(sender, project_user_pk, **kwargs):
     project_user = ProjectUser.objects.select_related("project", "user", "role", "status").get(pk=project_user_pk)
     log_event(
@@ -311,12 +311,12 @@ def audit_project_user_removed(sender, project_user_pk, **kwargs):
     )
 
 
-@receiver(pre_save, sender=Project, dispatch_uid="carc_audit_project_pre_save")
+@receiver(pre_save, sender=Project, dispatch_uid="cmmc_audit_project_pre_save")
 def cache_project(sender, instance, **kwargs):
-    _cache_old_instance(instance, "_carc_audit_old")
+    _cache_old_instance(instance, "_cmmc_audit_old")
 
 
-@receiver(post_save, sender=Project, dispatch_uid="carc_audit_project_post_save")
+@receiver(post_save, sender=Project, dispatch_uid="cmmc_audit_project_post_save")
 def audit_project_save(sender, instance, created, **kwargs):
     if created:
         log_event(
@@ -329,7 +329,7 @@ def audit_project_save(sender, instance, created, **kwargs):
         )
         return
 
-    old_instance = getattr(instance, "_carc_audit_old", None)
+    old_instance = getattr(instance, "_cmmc_audit_old", None)
     if old_instance is None:
         return
 
@@ -385,7 +385,7 @@ def audit_project_save(sender, instance, created, **kwargs):
     )
 
 
-@receiver(project_archive, dispatch_uid="carc_audit_project_archive")
+@receiver(project_archive, dispatch_uid="cmmc_audit_project_archive")
 def audit_project_archived_signal(sender, project_obj, **kwargs):
     if AuditEvent.objects.filter(
         action=AuditEvent.Action.PROJECT_ARCHIVED,
@@ -405,7 +405,7 @@ def audit_project_archived_signal(sender, project_obj, **kwargs):
     )
 
 
-@receiver(post_delete, sender=Project, dispatch_uid="carc_audit_project_post_delete")
+@receiver(post_delete, sender=Project, dispatch_uid="cmmc_audit_project_post_delete")
 def audit_project_delete(sender, instance, **kwargs):
     log_event(
         AuditEvent.Action.PROJECT_DELETED,
@@ -417,17 +417,17 @@ def audit_project_delete(sender, instance, **kwargs):
     )
 
 
-@receiver(pre_save, sender=ProjectReview, dispatch_uid="carc_audit_project_review_pre_save")
+@receiver(pre_save, sender=ProjectReview, dispatch_uid="cmmc_audit_project_review_pre_save")
 def cache_project_review(sender, instance, **kwargs):
-    _cache_old_instance(instance, "_carc_audit_old")
+    _cache_old_instance(instance, "_cmmc_audit_old")
 
 
-@receiver(post_save, sender=ProjectReview, dispatch_uid="carc_audit_project_review_post_save")
+@receiver(post_save, sender=ProjectReview, dispatch_uid="cmmc_audit_project_review_post_save")
 def audit_project_review_status_changed(sender, instance, created, **kwargs):
     if created or is_project_review_status_suppressed(instance.pk):
         return
 
-    old_instance = getattr(instance, "_carc_audit_old", None)
+    old_instance = getattr(instance, "_cmmc_audit_old", None)
     if old_instance is None:
         return
 
@@ -447,17 +447,17 @@ def audit_project_review_status_changed(sender, instance, created, **kwargs):
     )
 
 
-@receiver(pre_save, sender=ProjectUser, dispatch_uid="carc_audit_project_user_role_pre_save")
+@receiver(pre_save, sender=ProjectUser, dispatch_uid="cmmc_audit_project_user_role_pre_save")
 def cache_project_user(sender, instance, **kwargs):
-    _cache_old_instance(instance, "_carc_audit_old")
+    _cache_old_instance(instance, "_cmmc_audit_old")
 
 
-@receiver(post_save, sender=ProjectUser, dispatch_uid="carc_audit_project_user_role_post_save")
+@receiver(post_save, sender=ProjectUser, dispatch_uid="cmmc_audit_project_user_role_post_save")
 def audit_project_user_role_change(sender, instance, created, **kwargs):
     if created:
         return
 
-    old_instance = getattr(instance, "_carc_audit_old", None)
+    old_instance = getattr(instance, "_cmmc_audit_old", None)
     if old_instance is None:
         return
 
@@ -480,12 +480,12 @@ def audit_project_user_role_change(sender, instance, created, **kwargs):
     )
 
 
-@receiver(pre_save, sender=Resource, dispatch_uid="carc_audit_resource_pre_save")
+@receiver(pre_save, sender=Resource, dispatch_uid="cmmc_audit_resource_pre_save")
 def cache_resource(sender, instance, **kwargs):
-    _cache_old_instance(instance, "_carc_audit_old")
+    _cache_old_instance(instance, "_cmmc_audit_old")
 
 
-@receiver(post_save, sender=Resource, dispatch_uid="carc_audit_resource_post_save")
+@receiver(post_save, sender=Resource, dispatch_uid="cmmc_audit_resource_post_save")
 def audit_resource_save(sender, instance, created, **kwargs):
     if created:
         log_event(
@@ -498,7 +498,7 @@ def audit_resource_save(sender, instance, created, **kwargs):
         )
         return
 
-    old_instance = getattr(instance, "_carc_audit_old", None)
+    old_instance = getattr(instance, "_cmmc_audit_old", None)
     if old_instance is None:
         return
 
@@ -526,7 +526,7 @@ def audit_resource_save(sender, instance, created, **kwargs):
     )
 
 
-@receiver(post_delete, sender=Resource, dispatch_uid="carc_audit_resource_post_delete")
+@receiver(post_delete, sender=Resource, dispatch_uid="cmmc_audit_resource_post_delete")
 def audit_resource_delete(sender, instance, **kwargs):
     log_event(
         AuditEvent.Action.RESOURCE_DELETED,

@@ -33,7 +33,7 @@ ACTION_EVIDENCE_MAP = {
 
 
 def backfill_cmmc_fields(apps, schema_editor):
-    AuditEvent = apps.get_model("carc_audit", "AuditEvent")
+    AuditEvent = apps.get_model("cmmc_audit", "AuditEvent")
     for event in AuditEvent.objects.all().iterator():
         evidence_category, control_family, source = ACTION_EVIDENCE_MAP.get(event.action, ("", "", "runtime"))
         event.event_time = event.timestamp
@@ -53,14 +53,14 @@ def backfill_cmmc_fields(apps, schema_editor):
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('carc_audit', '0005_alter_auditevent_action'),
+        ('cmmc_audit', '0005_alter_auditevent_action'),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
     ]
 
     operations = [
         migrations.RemoveIndex(
             model_name='auditevent',
-            name='carc_audit__timesta_8969da_idx',
+            name='cmmc_audit__timesta_8969da_idx',
         ),
         migrations.AddField(
             model_name='auditevent',
@@ -95,14 +95,14 @@ class Migration(migrations.Migration):
         migrations.RunPython(backfill_cmmc_fields, migrations.RunPython.noop),
         migrations.AddIndex(
             model_name='auditevent',
-            index=models.Index(fields=['event_time'], name='carc_audit__event_t_752462_idx'),
+            index=models.Index(fields=['event_time'], name='cmmc_audit__event_t_752462_idx'),
         ),
         migrations.AddIndex(
             model_name='auditevent',
-            index=models.Index(fields=['evidence_category'], name='carc_audit__evidenc_404a75_idx'),
+            index=models.Index(fields=['evidence_category'], name='cmmc_audit__evidenc_404a75_idx'),
         ),
         migrations.AddIndex(
             model_name='auditevent',
-            index=models.Index(fields=['source'], name='carc_audit__source_21deb0_idx'),
+            index=models.Index(fields=['source'], name='cmmc_audit__source_21deb0_idx'),
         ),
     ]

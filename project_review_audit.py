@@ -9,7 +9,7 @@ from .resolvers import project_label, project_review_label
 from .utils import log_event
 
 
-PATCH_MARKER = "_carc_audit_project_review_patch_installed"
+PATCH_MARKER = "_cmmc_audit_project_review_patch_installed"
 _state = threading.local()
 
 

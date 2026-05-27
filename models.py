@@ -93,7 +93,7 @@ class AuditEvent(models.Model):
         null=True,
         blank=True,
         on_delete=models.SET_NULL,
-        related_name="carc_audit_events",
+        related_name="cmmc_audit_events",
     )
 
     action = models.CharField(max_length=64, choices=Action.choices)

@@ -4,7 +4,7 @@ from django.apps import AppConfig
 class CmmcAuditConfig(AppConfig):
     default_auto_field = 'django.db.models.BigAutoField'
     name = 'coldfront.plugins.cmmc_audit'
-    label = 'carc_audit'
+    label = 'cmmc_audit'
     verbose_name = 'CMMC Audit'
 
     def ready(self):

@@ -6,7 +6,7 @@ from .models import AuditEvent
 from .utils import log_event
 
 
-PATCH_MARKER = "_carc_audit_admin_log_patch_installed"
+PATCH_MARKER = "_cmmc_audit_admin_log_patch_installed"
 
 
 def _message_to_text(message):
