@@ -6,7 +6,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('cmmc_audit', '0006_add_cmmc_evidence_fields'),
+        ('carc_audit', '0006_add_cmmc_evidence_fields'),
     ]
 
     operations = [

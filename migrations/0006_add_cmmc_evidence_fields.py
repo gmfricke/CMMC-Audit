@@ -33,7 +33,7 @@ ACTION_EVIDENCE_MAP = {
 
 
 def backfill_cmmc_fields(apps, schema_editor):
-    AuditEvent = apps.get_model("cmmc_audit", "AuditEvent")
+    AuditEvent = apps.get_model("carc_audit", "AuditEvent")
     for event in AuditEvent.objects.all().iterator():
         evidence_category, control_family, source = ACTION_EVIDENCE_MAP.get(event.action, ("", "", "runtime"))
         event.event_time = event.timestamp
@@ -53,7 +53,7 @@ def backfill_cmmc_fields(apps, schema_editor):
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('cmmc_audit', '0005_alter_auditevent_action'),
+        ('carc_audit', '0005_alter_auditevent_action'),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
     ]
 
